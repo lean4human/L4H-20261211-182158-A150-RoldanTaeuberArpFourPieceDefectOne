@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Side length one is included and zero is excluded by the explicit lower bound.",
+      "clause": "universal-exclusion",
+      "conclusion": "The target asserts the universal exclusion proposed in the question. To refute it one supplies one side length and one admissible family of defect one.",
+      "definitions": "Positive integer side lengths correspond one to one to natural numbers satisfying the lower bound.",
+      "dependencies": "The source domain and polarity come from the lattice definition on page two and the defect-one question on page thirty-six.",
+      "hypotheses": "A candidate witness must satisfy all piece, coverage, disjointness, noncongruence and defect requirements at the same side length.",
+      "nonvacuity": "A four-piece family satisfying the geometric requirements exists at side length twelve, as shown in Figure Six.",
+      "quantifiers": "The outer binder ranges over every natural side length at least one. The negated existential ranges over every indexed family of four cell sets.",
+      "scope_and_credit": "This freezes the affirmative answer to the defect-one clause of Roldán’s further open question on four pieces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strip bounds include edges and vertices, and already give a nondegenerate hexagon at order one.",
+      "clause": "unit-lattice-hexagon",
+      "conclusion": "The predicate gives the whole regular lattice hexagon, with vertices at the six intersections of its active strip boundaries.",
+      "definitions": "The axial basis consists of two unit vectors meeting at sixty degrees. The strips produce six sides of Euclidean length equal to the order.",
+      "dependencies": "The lattice line convention and the regular hexagon are defined together in the first section on page two.",
+      "hypotheses": "The three boundary directions are the two axial directions and the difference direction of the two basis vectors. Integer strip bounds put the sides on lattice lines.",
+      "nonvacuity": "Every positive order has a hexagon composed of whole lattice triangles and enclosing a nonempty interior.",
+      "quantifiers": "At each positive order the hexagon is the set of all real coordinate pairs satisfying its three closed strip bounds.",
+      "scope_and_credit": "Fixing the center at the origin chooses a representative of Roldán’s lattice hexagon up to lattice translation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single unit triangle qualifies as a piece. The nonempty cell set excludes degenerate pieces consisting only of edges or vertices.",
+      "clause": "four-convex-polyiamonds",
+      "conclusion": "A nonempty convex finite union of closed triangles is a convex polygon, and a convex polyiamond supplies just such a finite cell set.",
+      "definitions": "Each integer coordinate pair indexes a unit axial rhombus. Its boolean flag selects one of the two closed triangles meeting along the unit diagonal.",
+      "dependencies": "The closed cell regions and finite unions implement the page two definition of a convex polyiamond.",
+      "hypotheses": "A piece contains at least one full lattice triangle, and its region is precisely the union of the closed triangles in its finite cell set.",
+      "nonvacuity": "Each selected cell has positive area, and the source’s example at order twelve gives four pieces satisfying these conditions simultaneously.",
+      "quantifiers": "Each of the four indices has its own finite set of triangular cells and must satisfy both nonemptiness and convexity.",
+      "scope_and_credit": "The piece count is four as in the original subquestion. The convexity condition is the one used throughout Roldán’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pointwise condition includes the boundary of the hexagon and places no restriction on how many pieces contain a boundary point of a piece.",
+      "clause": "whole-hexagon-cover",
+      "conclusion": "Together the two implications express equality between the union of the four pieces and the entire closed hexagon.",
+      "definitions": "A point belongs to the union of the four regions exactly when there is an index whose piece contains it.",
+      "dependencies": "The Lean clause uses the hexagon from the axial strip inequalities and the regions formed from the cells.",
+      "hypotheses": "The forward implication covers every hexagon point. The reverse implication confines every piece to the hexagon.",
+      "nonvacuity": "The source’s side-twelve example gives a cover by four convex polyiamonds according to this same definition.",
+      "quantifiers": "The membership equivalence is evaluated at every point of the ambient real plane.",
+      "scope_and_credit": "The full-cover condition is part of Roldán’s partition definition on page two and applies throughout the four-piece subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs of equal indices are outside this condition. Shared cut edges remain available to adjacent pieces.",
+      "clause": "disjoint-interiors",
+      "conclusion": "Piece regions may meet on an edge or at a vertex, and their interiors cannot overlap.",
+      "definitions": "Interior is taken in the plane. The invertible axial coordinate map preserves it as a homeomorphism.",
+      "dependencies": "The source defines partitions by interior disjointness on page two and uses closed polygons for the pieces.",
+      "hypotheses": "The pairwise requirement uses interiors of the entire polygonal regions formed by the cells.",
+      "nonvacuity": "The four pieces in Figure Six meet along their boundaries and have disjoint interiors.",
+      "quantifiers": "For every pair of distinct indices, the two interiors in the ambient plane must be disjoint.",
+      "scope_and_credit": "This encodes the disjointness condition of Roldán’s partitions, including the usual shared boundaries along cuts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both orientation-preserving and orientation-reversing isometries are tested. Equal areas of two noncongruent shapes are permitted.",
+      "clause": "noncongruence",
+      "conclusion": "Negating congruence for every distinct pair enforces pairwise geometric noncongruence and in particular excludes repeated pieces.",
+      "definitions": "The axial squared distance is the sum of the two coordinate squares and the product of the coordinate differences. The axial basis sends this form to Euclidean squared distance.",
+      "dependencies": "The isometry definition on page two supplies the congruence test, and the distinct-pair clause applies its negation to the pieces.",
+      "hypotheses": "The image of the first whole piece must equal the second under the same globally distance-preserving bijection for congruence.",
+      "nonvacuity": "The source’s order-twelve partition has two pieces of area two hundred sixteen that are geometrically noncongruent.",
+      "quantifiers": "Every pair of distinct piece indices is subject to the noncongruence condition. Congruence quantifies over all bijections of the plane preserving squared distance for every pair of points.",
+      "scope_and_credit": "The source explicitly uses plane isometries and asks for pairwise noncongruent pieces in its four-piece problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extrema may each be tied. The equality excludes zero defect and every defect of at least two.",
+      "clause": "area-and-exact-defect",
+      "conclusion": "The largest cell count is exactly one greater than the smallest, which is equivalent to the displayed difference being one.",
+      "definitions": "Distinct cell labels denote distinct whole triangles with disjoint interiors, so the cardinality of a piece’s cell set is its area in unit triangle counts.",
+      "dependencies": "The numerical meaning uses the areas and defect defined on page two. The page four fixed-piece minimum is consistent with the same defect convention.",
+      "hypotheses": "The two area comparisons make the selected indices attain the minimum and maximum. Each piece has positive integer area.",
+      "nonvacuity": "The source exhibits legal partitions at other defect values, including defect two at order twelve. The existence of a legal witness of defect one is the question under review.",
+      "quantifiers": "The smallest and largest indices are chosen from the four actual pieces, and the two area bounds are asserted for every index.",
+      "scope_and_credit": "Roldán’s subquestion on page thirty-six singles out defect one. The paper’s even-order obstruction covers only part of its domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75d1b71b37f61ec6a661dfe2b9b9b985a90a8cf40bcc0be3c282db342ff9450a",
+  "repository": "lean4human/L4H-20261211-182158-A150-RoldanTaeuberArpFourPieceDefectOne",
+  "reviewer_operation": "site-review-nyxBYEEtSrzhueF3J9PDtpboK2SFZvafKp40-S57rFQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The affirmative reading of the paper’s independently posed defect-one subquestion is a universal exclusion with a single admissible counterexample sufficient for a negative answer. Page two supplies the complete definitions of side length, lattice regions, area, isometry and partition. All conditions of those definitions and the exact defect and piece count occur in the frozen statement and Lean target. Page four explains the compatible fixed-piece minimum convention. The adjacent Pell-family and arithmetic-bound questions have their own quantifiers and conclusions.",
+  "source_digest": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f",
+  "target_id": "proposition"
+}

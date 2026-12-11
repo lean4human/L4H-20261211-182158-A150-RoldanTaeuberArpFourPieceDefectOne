@@ -24,6 +24,30 @@
           "value": "已有定理排除亏量零。回答本题即可判定二是否是所有合法四片剖分亏量的统一下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one is included. Shared edges and vertices are permitted because disjointness tests interiors. Both extrema may be tied and the required difference is exactly one.",
+        "correspondence": {
+          "conclusion": "For each allowed side length the target excludes a legal partition whose largest area is exactly one above its smallest. A witness at a single side length refutes this statement.",
+          "correspondence": "Axial coordinates give the source’s Euclidean lattice via a linear invertible map. Whole closed cells, convexity, pointwise coverage, pairwise interior disjointness, global isometries and cell counts preserve the respective source notions.",
+          "definitions": "Section One on page two defines the triangular lattice, its regular hexagon, convex polyiamonds, area in unit triangles, plane isometries, interior-disjoint partitions, and defect.",
+          "hypotheses": "The side length is any positive integer. Exactly four nonempty convex whole-cell pieces cover the hexagon, have disjoint interiors, and are pairwise noncongruent under Euclidean isometries.",
+          "reviewer": "site-review-nyxBYEEtSrzhueF3J9PDtpboK2SFZvafKp40-S57rFQ",
+          "scope": "The target covers the independently posed defect-one clause. The Pell condition for attaining defect two and the proposed four-piece analogue of the arithmetic bound are neighboring questions.",
+          "source_statement": "The original question occurs in Érika Roldán’s preprint dated December eighth, two thousand twenty-six, Section Ten, second further open problem, page thirty-six, in the clause asking whether four pieces reach defect one never."
+        },
+        "dependencies": "The source definition and the question fix the target. Theorem Three excludes zero defect, Corollary Five dot Five gives the even-order obstruction, and Observation Nine dot One covers the first twelve orders. The Lean target imports Mathlib for its mathematical primitives.",
+        "domains": "Positive natural orders represent positive integer lengths. A four-element index type assigns finite sets of integer axial cell labels to pieces, with a boolean for the triangle orientation. Regions and bijections use the whole real coordinate plane.",
+        "evidence": {
+          "audit_sha256": "d7839426451393c0094b793d5590b7330c384615adc79f665c63396b0fda5d46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75d1b71b37f61ec6a661dfe2b9b9b985a90a8cf40bcc0be3c282db342ff9450a"
+        },
+        "nonvacuity": "Corollary Five dot Five and Figure Six give four admissible pieces of areas two hundred fifteen, two hundred sixteen, two hundred sixteen and two hundred seventeen at side length twelve. The example has defect two and witnesses the geometric hypotheses.",
+        "preparer": "site-publication-cd2d90ca6a598ca2d1c7d77a623743c001bdd873",
+        "reviewer": "site-review-nyxBYEEtSrzhueF3J9PDtpboK2SFZvafKp40-S57rFQ",
+        "source_sha256": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f",
+        "target_digest": "259b4a852c983c5bf5b7ce88991fb09332f9ab9a20a9598b7725accddb9ff608"
+      },
       "source": {
         "authors": [
           "Érika Roldán"
@@ -34,7 +58,7 @@
         "revision": "cd2d90ca6a598ca2d1c7d77a623743c001bdd873",
         "sha256": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "259b4a852c983c5bf5b7ce88991fb09332f9ab9a20a9598b7725accddb9ff608"
     }
   }

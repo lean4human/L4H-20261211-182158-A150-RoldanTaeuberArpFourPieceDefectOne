@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 1$, the regular triangular-lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ has no partition into exactly four pairwise noncongruent convex polyiamonds whose defect is exactly $1$?",
+      "id": "universal-exclusion",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    ¬ ∃ pieces : Fin 4 → Finset (ℤ × ℤ × Bool),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sides of $\\operatorname{hex}(n)$ lie on lines of the unit triangular lattice.",
+      "id": "unit-lattice-hexagon",
+      "lean_fragment": "  let hexagon (n : ℕ) : Set (ℝ × ℝ) :=\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex polyiamond is a nonempty union of whole unit lattice triangles that is a convex polygon.",
+      "id": "four-convex-polyiamonds",
+      "lean_fragment": "      (∀ i, (pieces i).Nonempty ∧ Convex ℝ (region (pieces i))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "their union is the whole hexagon.",
+      "id": "whole-hexagon-cover",
+      "lean_fragment": "      (∀ p, p ∈ hexagon n ↔ ∃ i, p ∈ region (pieces i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four pieces have pairwise disjoint interiors and their union is the whole hexagon.",
+      "id": "disjoint-interiors",
+      "lean_fragment": "      (∀ i j, i ≠ j →\n        Disjoint (interior (region (pieces i))) (interior (region (pieces j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two pieces are congruent if a Euclidean isometry of the plane takes one onto the other. Reflections are allowed in this congruence test.",
+      "id": "noncongruence",
+      "lean_fragment": "  let squaredDistance (p q : ℝ × ℝ) : ℝ :=\n    let u := p.1 - q.1\n    let v := p.2 - q.2\n    u ^ 2 + u * v + v ^ 2\n  let congruent (A B : Set (ℝ × ℝ)) : Prop :=\n    ∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n      (∀ p q, squaredDistance (f p) (f q) = squaredDistance p q) ∧ f '' A = B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove this universal exclusion or give a counterexample consisting of a side length and a partition. For piece areas $A_1,\\ldots,A_4$, a counterexample must satisfy\n$$\n\\max_{1\\le i\\le 4} A_i-\\min_{1\\le i\\le 4} A_i=1.\n$$",
+      "id": "area-and-exact-defect",
+      "lean_fragment": "      (∃ smallest largest : Fin 4,\n        (∀ i, (pieces smallest).card ≤ (pieces i).card ∧\n          (pieces i).card ≤ (pieces largest).card) ∧\n        (pieces largest).card = (pieces smallest).card + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd2d90ca6a598ca2d1c7d77a623743c001bdd873",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the universal exclusion and admits a disproof by one positive integer side length with a legal four-piece partition of defect one. It measures area in whole unit lattice triangles.",
+      "credit": "Érika Roldán posed the defect-one subquestion in the second further open problem of Section Ten. She proved the obstruction for even side lengths in Corollary Five dot Five and reported exhaustive results through side length twelve in Observation Nine dot One.",
+      "motivation": "The Sophie Taeuber-Arp problem asks how evenly a regular lattice hexagon can be partitioned into pairwise noncongruent convex polyiamonds. Four pieces cannot have equal areas. Deciding whether their largest and smallest areas can differ by one determines whether two is a universal lower bound for their defect.",
+      "statement": "Is it true that for every integer $n\\ge 1$, the regular triangular-lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ has no partition into exactly four pairwise noncongruent convex polyiamonds whose defect is exactly $1$?\n\nProve this universal exclusion or give a counterexample consisting of a side length and a partition. For piece areas $A_1,\\ldots,A_4$, a counterexample must satisfy\n$$\n\\max_{1\\le i\\le 4} A_i-\\min_{1\\le i\\le 4} A_i=1.\n$$",
+      "title": "Can four pieces have defect one in the Sophie Taeuber-Arp problem?"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述对所有正整数边长的排除命题。给出一个正整数边长及相应亏量恰为一的合法四片剖分即可否证。每片面积按其中的单位格三角形个数计。",
+      "credit": "Érika Roldán 在第十节补充开放问题第二项提出亏量一的子问。她在推论五点五的证明中排除了所有偶数边长，并在观察九点一报告了边长一至十二的穷举结果。",
+      "motivation": "索菲·陶柏-阿尔普问题研究把三角格正六边形剖分成两两不全等的凸三角格多边形时，各片面积能有多接近。四片等面积已被排除。判定最大面积与最小面积能否恰差一个单位格三角形，就能确定二是否为四片亏量的统一下界。",
+      "statement": "对于每个整数 $n\\ge 1$，边长为 $n$ 的三角格正六边形 $\\operatorname{hex}(n)$ 是否都不存在恰由四个两两不全等的凸三角格多边形组成、且亏量恰为 $1$ 的剖分？\n\n请证明这个全称命题，或给出一个边长及相应剖分作为反例。设反例中四片的面积为 $A_1,\\ldots,A_4$，则须满足\n$$\n\\max_{1\\le i\\le 4} A_i-\\min_{1\\le i\\le 4} A_i=1.\n$$",
+      "title": "索菲·陶柏-阿尔普问题中，四片剖分的亏量能否恰为一？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182158-A150-RoldanTaeuberArpFourPieceDefectOne",
+  "review_scope": {
+    "boundary_cases": "Order one is included. Shared edges and vertices are permitted because disjointness tests interiors. Both extrema may be tied and the required difference is exactly one.",
+    "correspondence": {
+      "conclusion": "For each allowed side length the target excludes a legal partition whose largest area is exactly one above its smallest. A witness at a single side length refutes this statement.",
+      "correspondence": "Axial coordinates give the source’s Euclidean lattice via a linear invertible map. Whole closed cells, convexity, pointwise coverage, pairwise interior disjointness, global isometries and cell counts preserve the respective source notions.",
+      "definitions": "Section One on page two defines the triangular lattice, its regular hexagon, convex polyiamonds, area in unit triangles, plane isometries, interior-disjoint partitions, and defect.",
+      "hypotheses": "The side length is any positive integer. Exactly four nonempty convex whole-cell pieces cover the hexagon, have disjoint interiors, and are pairwise noncongruent under Euclidean isometries.",
+      "reviewer": "site-review-nyxBYEEtSrzhueF3J9PDtpboK2SFZvafKp40-S57rFQ",
+      "scope": "The target covers the independently posed defect-one clause. The Pell condition for attaining defect two and the proposed four-piece analogue of the arithmetic bound are neighboring questions.",
+      "source_statement": "The original question occurs in Érika Roldán’s preprint dated December eighth, two thousand twenty-six, Section Ten, second further open problem, page thirty-six, in the clause asking whether four pieces reach defect one never."
+    },
+    "dependencies": "The source definition and the question fix the target. Theorem Three excludes zero defect, Corollary Five dot Five gives the even-order obstruction, and Observation Nine dot One covers the first twelve orders. The Lean target imports Mathlib for its mathematical primitives.",
+    "domains": "Positive natural orders represent positive integer lengths. A four-element index type assigns finite sets of integer axial cell labels to pieces, with a boolean for the triangle orientation. Regions and bijections use the whole real coordinate plane.",
+    "nonvacuity": "Corollary Five dot Five and Figure Six give four admissible pieces of areas two hundred fifteen, two hundred sixteen, two hundred sixteen and two hundred seventeen at side length twelve. The example has defect two and witnesses the geometric hypotheses.",
+    "preparer": "site-publication-cd2d90ca6a598ca2d1c7d77a623743c001bdd873",
+    "reviewer": "site-review-nyxBYEEtSrzhueF3J9PDtpboK2SFZvafKp40-S57rFQ",
+    "source_sha256": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f",
+    "target_digest": "259b4a852c983c5bf5b7ce88991fb09332f9ab9a20a9598b7725accddb9ff608"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "Section Ten, further open problems, item Two, question on defect one, page thirty-six",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán posed the subquestion and gave the even-side obstruction in the proof of Corollary Five dot Five.",
+    "revision": "cd2d90ca6a598ca2d1c7d77a623743c001bdd873",
+    "sha256": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f"
+  },
+  "source_digest": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f",
+  "sources": {
+    "README.md": {
+      "sha256": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let cellRegion (cell : ℤ × ℤ × Bool) : Set (ℝ × ℝ) :=\n    {p |\n      let u := p.1 - (cell.1 : ℝ)\n      let v := p.2 - (cell.2.1 : ℝ)\n      0 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 1 ∧\n        (if cell.2.2 = true then u + v ≤ 1 else 1 ≤ u + v)}\n  let region (cells : Finset (ℤ × ℤ × Bool)) : Set (ℝ × ℝ) :=\n    {p | ∃ cell ∈ cells, p ∈ cellRegion cell}\n  let hexagon (n : ℕ) : Set (ℝ × ℝ) :=\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}\n  let squaredDistance (p q : ℝ × ℝ) : ℝ :=\n    let u := p.1 - q.1\n    let v := p.2 - q.2\n    u ^ 2 + u * v + v ^ 2\n  let congruent (A B : Set (ℝ × ℝ)) : Prop :=\n    ∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n      (∀ p q, squaredDistance (f p) (f q) = squaredDistance p q) ∧ f '' A = B\n  ∀ n : ℕ, 1 ≤ n →\n    ¬ ∃ pieces : Fin 4 → Finset (ℤ × ℤ × Bool),\n      (∀ i, (pieces i).Nonempty ∧ Convex ℝ (region (pieces i))) ∧\n      (∀ p, p ∈ hexagon n ↔ ∃ i, p ∈ region (pieces i)) ∧\n      (∀ i j, i ≠ j →\n        Disjoint (interior (region (pieces i))) (interior (region (pieces j))) ∧\n          ¬ congruent (region (pieces i)) (region (pieces j))) ∧\n      (∃ smallest largest : Fin 4,\n        (∀ i, (pieces smallest).card ≤ (pieces i).card ∧\n          (pieces i).card ≤ (pieces largest).card) ∧\n        (pieces largest).card = (pieces smallest).card + 1)\n",
+    "state": "preparing",
+    "target_digest": "259b4a852c983c5bf5b7ce88991fb09332f9ab9a20a9598b7725accddb9ff608"
+  },
+  "target_id": "proposition"
+}
