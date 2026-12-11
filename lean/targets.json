@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182158-A150-RoldanTaeuberArpFourPieceDefectOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every integer $n\\ge 1$, the regular triangular-lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ has no partition into exactly four pairwise noncongruent convex polyiamonds whose defect is exactly $1$?\n\nProve this universal exclusion or give a counterexample consisting of a side length and a partition. For piece areas $A_1,\\ldots,A_4$, a counterexample must satisfy\n$$\n\\max_{1\\le i\\le 4} A_i-\\min_{1\\le i\\le 4} A_i=1.\n$$",
+          "title": "Can four pieces have defect one in the Sophie Taeuber-Arp problem?",
+          "value": "The answer determines whether two is a universal lower bound for the defect of four-piece partitions, given the separate theorem excluding defect zero."
+        },
+        "zh": {
+          "statement": "对于每个整数 $n\\ge 1$，边长为 $n$ 的三角格正六边形 $\\operatorname{hex}(n)$ 是否都不存在恰由四个两两不全等的凸三角格多边形组成、且亏量恰为 $1$ 的剖分？\n\n请证明这个全称命题，或给出一个边长及相应剖分作为反例。设反例中四片的面积为 $A_1,\\ldots,A_4$，则须满足\n$$\n\\max_{1\\le i\\le 4} A_i-\\min_{1\\le i\\le 4} A_i=1.\n$$",
+          "title": "索菲·陶柏-阿尔普问题中，四片剖分的亏量能否恰为一？",
+          "value": "已有定理排除亏量零。回答本题即可判定二是否是所有合法四片剖分亏量的统一下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "Section Ten, further open problems, item Two, question on defect one, page thirty-six",
+        "path": "README.md",
+        "prior_credit": "Érika Roldán posed the subquestion and gave the even-side obstruction in the proof of Corollary Five dot Five.",
+        "revision": "cd2d90ca6a598ca2d1c7d77a623743c001bdd873",
+        "sha256": "f3e97a4d264f86c50864cabf49e98824016be0a96569307d5b5d595cb76bf18f"
+      },
+      "state": "preparing",
+      "target_digest": "259b4a852c983c5bf5b7ce88991fb09332f9ab9a20a9598b7725accddb9ff608"
+    }
+  }
 }
