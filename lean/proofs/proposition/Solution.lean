@@ -67,8 +67,14 @@ theorem wishpool_solution : wishpool_target_prop := by
         |z.1| ≤ (n : ℝ) ∧ |z.2| ≤ (n : ℝ) ∧ |z.1 + z.2| ≤ (n : ℝ) := by
     simp [hex, Bounds.region, between, abs_le]
   have hcoverage : (⋃ i, piece p i) = (hex (n : ℤ)).region := by
-    ext z
-    simpa only [Set.mem_iUnion, hregion, hhex] using (hcover z).symm
+    refine Set.ext fun z => ?_
+    rw [Set.mem_iUnion]
+    calc
+      (∃ i : Fin 4, z ∈ piece p i) ↔ ∃ i : Fin 4, z ∈ a150Region (pieces i) :=
+        exists_congr (fun i => by rw [hregion i])
+      _ ↔ |z.1| ≤ (n : ℝ) ∧ |z.2| ≤ (n : ℝ) ∧ |z.1 + z.2| ≤ (n : ℝ) :=
+        (hcover z).symm
+      _ ↔ z ∈ (hex (n : ℤ)).region := (hhex z).symm
   have hdisjoint : Pairwise fun i j =>
       Disjoint (interior (piece p i)) (interior (piece p j)) := by
     intro i j hij
